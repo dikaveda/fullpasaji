@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pasdika/controller/cart_controller.dart';
 import 'package:pasdika/models/data_model.dart';
 import 'package:pasdika/utils/format_rupiah.dart';
 
@@ -21,12 +22,29 @@ class TransaksiController extends GetxController {
     makanan = Get.arguments;
   }
 
-  void bayar() {
+  // ambil jumlah dari TextField, null kalau isinya tidak valid
+  int? ambilJumlah() {
     // ubah teks jumlah jadi angka, kalau bukan angka hasilnya null
     int? jumlah = int.tryParse(txtJumlah.text);
 
     if (jumlah == null || jumlah <= 0) {
       Get.snackbar("error", "jumlah makanan harus angka lebih dari 0");
+      return null;
+    }
+    return jumlah;
+  }
+
+  void tambahKeKeranjang() {
+    int? jumlah = ambilJumlah();
+    if (jumlah == null) {
+      return;
+    }
+    Get.find<CartController>().tambahKeKeranjang(makanan, jumlah);
+  }
+
+  void bayar() {
+    int? jumlah = ambilJumlah();
+    if (jumlah == null) {
       return;
     }
 

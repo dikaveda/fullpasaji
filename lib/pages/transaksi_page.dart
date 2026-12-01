@@ -101,6 +101,28 @@ class TransaksiPage extends StatelessWidget {
                 ),
               ),
             ),
+            SizedBox(height: 10),
+
+            // ===== TOMBOL TAMBAH KE KERANJANG =====
+            SizedBox(
+              width: double.infinity,
+              height: 50,
+              child: OutlinedButton.icon(
+                onPressed: controller.tambahKeKeranjang,
+                icon: Icon(Icons.add_shopping_cart),
+                label: Text(
+                  "Tambah ke Keranjang",
+                  style: TextStyle(fontSize: 16),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.green,
+                  side: BorderSide(color: Colors.green),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: 16),
 
             // ===== HASIL PERHITUNGAN =====

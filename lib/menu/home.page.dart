@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pasdika/controller/cart_controller.dart';
 import 'package:pasdika/controller/data_controller.dart';
 import 'package:pasdika/routes.dart';
 import 'package:pasdika/utils/format_rupiah.dart';
@@ -8,11 +9,27 @@ class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final DataController dataController = Get.put(DataController());
+  final CartController cartController = Get.find<CartController>();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Katalog Makanan")),
+      appBar: AppBar(
+        title: Text("Katalog Makanan"),
+        actions: [
+          // ikon keranjang + angka jumlah barang
+          Obx(
+            () => IconButton(
+              onPressed: () => Get.toNamed(Routes.keranjang),
+              icon: Badge(
+                isLabelVisible: cartController.jumlahBarang > 0,
+                label: Text(cartController.jumlahBarang.toString()),
+                child: Icon(Icons.shopping_cart),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: Obx(
         () => ListView.builder(
           padding: EdgeInsets.all(10),
