@@ -163,16 +163,16 @@ class TransaksiPage extends StatelessWidget {
                   padding: EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      _baris("Subtotal", formatRupiah(controller.subtotal.value)),
-                      _baris("PPN (5%)", formatRupiah(controller.ppn.value)),
                       _baris(
-                        "Total Sebelum Diskon",
-                        formatRupiah(controller.totalSebelumDiskon.value),
+                        "Harga Normal",
+                        formatRupiah(controller.hargaNormal.value),
                       ),
                       _baris(
                         "Diskon (${controller.makanan.diskonPersen}%)",
                         "-${formatRupiah(controller.diskon.value)}",
                       ),
+                      _baris("Subtotal", formatRupiah(controller.subtotal.value)),
+                      _baris("PPN (5%)", formatRupiah(controller.ppn.value)),
                       Divider(),
                       _baris(
                         "Total Bayar",
