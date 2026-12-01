@@ -10,6 +10,9 @@ class CartItem {
     required this.qty,
   });
 
-  // harga makanan x jumlah
-  int get subtotal => makanan.hargaMakanan * qty;
+  // harga normal x jumlah (sebelum diskon)
+  int get subtotalNormal => makanan.hargaMakanan * qty;
+
+  // harga setelah diskon x jumlah
+  int get subtotal => makanan.hargaDiskon * qty;
 }

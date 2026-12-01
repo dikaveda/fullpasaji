@@ -50,12 +50,40 @@ class TransaksiPage extends StatelessWidget {
                           ),
                         ),
                         SizedBox(height: 6),
+                        // harga setelah diskon + label persen
+                        Row(
+                          children: [
+                            Text(
+                              formatRupiah(makanan.hargaDiskon),
+                              style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.red,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Text(
+                                "-${makanan.diskonPersen}%",
+                                style: TextStyle(color: Colors.white, fontSize: 12),
+                              ),
+                            ),
+                          ],
+                        ),
+                        // harga normal dicoret
                         Text(
                           formatRupiah(makanan.hargaMakanan),
                           style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.green,
-                            fontWeight: FontWeight.bold,
+                            color: Colors.grey,
+                            decoration: TextDecoration.lineThrough,
                           ),
                         ),
                         SizedBox(height: 10),
@@ -135,6 +163,14 @@ class TransaksiPage extends StatelessWidget {
                   padding: EdgeInsets.all(16),
                   child: Column(
                     children: [
+                      _baris(
+                        "Harga Normal",
+                        formatRupiah(controller.hargaNormal.value),
+                      ),
+                      _baris(
+                        "Diskon (${controller.makanan.diskonPersen}%)",
+                        "-${formatRupiah(controller.diskon.value)}",
+                      ),
                       _baris("Subtotal", formatRupiah(controller.subtotal.value)),
                       _baris("PPN (5%)", formatRupiah(controller.ppn.value)),
                       Divider(),

@@ -7,6 +7,7 @@ class DataController extends GetxController {
     DataModel(
       namaMakanan: "Nasi Goreng Spesial",
       hargaMakanan: 25000,
+      diskonPersen: 10,
       deskripsi:
           "Nasi goreng bumbu rempah dengan telur mata sapi, ayam suwir, dan kerupuk.",
       imageUrl:
@@ -15,6 +16,7 @@ class DataController extends GetxController {
     DataModel(
       namaMakanan: "Ayam Bakar Madu",
       hargaMakanan: 30000,
+      diskonPersen: 15,
       deskripsi:
           "Ayam bakar olesan madu murni lengkap dengan sambal terasi dan lalapan.",
       imageUrl:
@@ -23,6 +25,7 @@ class DataController extends GetxController {
     DataModel(
       namaMakanan: "Sate Ayam Madura",
       hargaMakanan: 28000,
+      diskonPersen: 5,
       deskripsi:
           "10 tusuk sate ayam daging pilihan dengan siraman bumbu kacang kental.",
       imageUrl:
@@ -31,6 +34,7 @@ class DataController extends GetxController {
     DataModel(
       namaMakanan: "Mie Ayam Bakso",
       hargaMakanan: 20000,
+      diskonPersen: 20,
       deskripsi:
           "Mie kenyal dengan topping ayam kecap, sawi hijau, dan 2 butir bakso sapi.",
       imageUrl:
@@ -39,6 +43,7 @@ class DataController extends GetxController {
     DataModel(
       namaMakanan: "Es Teh Manis Jumbo",
       hargaMakanan: 8000,
+      diskonPersen: 25,
       deskripsi:
           "Minuman teh melati segar dengan gula asli dan es batu kristal.",
       imageUrl:

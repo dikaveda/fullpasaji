@@ -62,9 +62,24 @@ class KeranjangPage extends StatelessWidget {
                                 style: TextStyle(fontWeight: FontWeight.bold),
                               ),
                               SizedBox(height: 4),
-                              Text(
-                                formatRupiah(item.makanan.hargaMakanan),
-                                style: TextStyle(color: Colors.grey),
+                              // harga normal dicoret + harga diskon
+                              Row(
+                                children: [
+                                  Text(
+                                    formatRupiah(item.makanan.hargaMakanan),
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 12,
+                                      decoration: TextDecoration.lineThrough,
+                                    ),
+                                  ),
+                                  SizedBox(width: 6),
+                                  Text(
+                                    "${formatRupiah(item.makanan.hargaDiskon)} "
+                                    "(-${item.makanan.diskonPersen}%)",
+                                    style: TextStyle(fontSize: 12),
+                                  ),
+                                ],
                               ),
                               Text(
                                 formatRupiah(item.subtotal),
@@ -105,9 +120,11 @@ class KeranjangPage extends StatelessWidget {
                 child: Column(
                   children: [
                     _baris(
-                      "Subtotal (${controller.jumlahBarang} item)",
-                      formatRupiah(controller.subtotal),
+                      "Harga Normal (${controller.jumlahBarang} item)",
+                      formatRupiah(controller.subtotalNormal),
                     ),
+                    _baris("Diskon", "-${formatRupiah(controller.totalDiskon)}"),
+                    _baris("Subtotal", formatRupiah(controller.subtotal)),
                     _baris("PPN (5%)", formatRupiah(controller.ppn)),
                     Divider(),
                     _baris(

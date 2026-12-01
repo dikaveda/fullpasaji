@@ -74,13 +74,44 @@ class HomePage extends StatelessWidget {
                             ),
                           ),
                           SizedBox(height: 6),
-                          // harga
+                          // harga setelah diskon + label persen
+                          Row(
+                            children: [
+                              Text(
+                                formatRupiah(makanan.hargaDiskon),
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              SizedBox(width: 8),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 6,
+                                  vertical: 2,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.red,
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  "-${makanan.diskonPersen}%",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          // harga normal dicoret
                           Text(
                             formatRupiah(makanan.hargaMakanan),
                             style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.green,
-                              fontWeight: FontWeight.w600,
+                              fontSize: 12,
+                              color: Colors.grey,
+                              decoration: TextDecoration.lineThrough,
                             ),
                           ),
                         ],
