@@ -11,10 +11,10 @@ class TransaksiController extends GetxController {
 
   // hasil perhitungan (muncul setelah tombol Bayar ditekan)
   var sudahBayar = false.obs;
-  var hargaNormal = 0.0.obs;
-  var diskon = 0.0.obs;
   var subtotal = 0.0.obs;
   var ppn = 0.0.obs;
+  var totalSebelumDiskon = 0.0.obs;
+  var diskon = 0.0.obs;
   var totalBayar = 0.0.obs;
 
   @override
@@ -50,24 +50,24 @@ class TransaksiController extends GetxController {
       return;
     }
 
-    // diskon makanan dihitung dulu
-    hargaNormal.value = (makanan.hargaMakanan * jumlah).toDouble();
-    diskon.value = (makanan.potongan * jumlah).toDouble();
-
-    // rumus sesuai soal, harga makanan = harga setelah diskon
-    subtotal.value = (makanan.hargaDiskon * jumlah).toDouble();
+    // 1. rumus sesuai soal (harga normal, sebelum diskon)
+    subtotal.value = (makanan.hargaMakanan * jumlah).toDouble();
     ppn.value = subtotal.value * 0.05;
-    totalBayar.value = subtotal.value + ppn.value;
+    totalSebelumDiskon.value = subtotal.value + ppn.value;
+
+    // 2. diskon dipotong SETELAH PPN
+    diskon.value = totalSebelumDiskon.value * makanan.diskonPersen / 100;
+    totalBayar.value = totalSebelumDiskon.value - diskon.value;
     sudahBayar.value = true;
 
     // tampilkan juga di dialog konfirmasi
     Get.defaultDialog(
       title: "Rincian Pembayaran",
       middleText: "${makanan.namaMakanan} x $jumlah\n\n"
-          "Harga Normal : ${formatRupiah(hargaNormal.value)}\n"
-          "Diskon ${makanan.diskonPersen}% : -${formatRupiah(diskon.value)}\n"
           "Subtotal : ${formatRupiah(subtotal.value)}\n"
           "PPN (5%) : ${formatRupiah(ppn.value)}\n"
+          "Total Sebelum Diskon : ${formatRupiah(totalSebelumDiskon.value)}\n"
+          "Diskon ${makanan.diskonPersen}% : -${formatRupiah(diskon.value)}\n"
           "Total Bayar : ${formatRupiah(totalBayar.value)}",
       textConfirm: "OK",
       onConfirm: () => Get.back(),

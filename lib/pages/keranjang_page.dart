@@ -120,12 +120,15 @@ class KeranjangPage extends StatelessWidget {
                 child: Column(
                   children: [
                     _baris(
-                      "Harga Normal (${controller.jumlahBarang} item)",
-                      formatRupiah(controller.subtotalNormal),
+                      "Subtotal (${controller.jumlahBarang} item)",
+                      formatRupiah(controller.subtotal),
+                    ),
+                    _baris("PPN (5%)", formatRupiah(controller.ppn)),
+                    _baris(
+                      "Total Sebelum Diskon",
+                      formatRupiah(controller.totalSebelumDiskon),
                     ),
                     _baris("Diskon", "-${formatRupiah(controller.totalDiskon)}"),
-                    _baris("Subtotal", formatRupiah(controller.subtotal)),
-                    _baris("PPN (5%)", formatRupiah(controller.ppn)),
                     Divider(),
                     _baris(
                       "Total Bayar",

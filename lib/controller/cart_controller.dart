@@ -58,8 +58,8 @@ class CartController extends GetxController {
     return total;
   }
 
-  // total harga normal (sebelum diskon)
-  double get subtotalNormal {
+  // 1. subtotal = harga normal x jumlah (sebelum diskon)
+  double get subtotal {
     double total = 0;
     for (var item in cartList) {
       total += item.subtotalNormal;
@@ -67,20 +67,21 @@ class CartController extends GetxController {
     return total;
   }
 
-  // total harga setelah diskon tiap makanan
-  double get subtotal {
+  // 2. PPN dihitung dulu dari subtotal
+  double get ppn => subtotal * 0.05;
+
+  double get totalSebelumDiskon => subtotal + ppn;
+
+  // 3. diskon tiap makanan dipotong SETELAH PPN
+  double get totalDiskon {
     double total = 0;
     for (var item in cartList) {
-      total += item.subtotal;
+      total += item.diskonSetelahPpn;
     }
     return total;
   }
 
-  double get totalDiskon => subtotalNormal - subtotal;
-
-  double get ppn => subtotal * 0.05;
-
-  double get totalBayar => subtotal + ppn;
+  double get totalBayar => totalSebelumDiskon - totalDiskon;
 
   // ===== BAYAR SEMUA ISI KERANJANG =====
 
@@ -100,10 +101,10 @@ class CartController extends GetxController {
     Get.defaultDialog(
       title: "Rincian Pembayaran",
       middleText: "$daftar\n"
-          "Harga Normal : ${formatRupiah(subtotalNormal)}\n"
-          "Diskon : -${formatRupiah(totalDiskon)}\n"
           "Subtotal : ${formatRupiah(subtotal)}\n"
           "PPN (5%) : ${formatRupiah(ppn)}\n"
+          "Total Sebelum Diskon : ${formatRupiah(totalSebelumDiskon)}\n"
+          "Diskon : -${formatRupiah(totalDiskon)}\n"
           "Total Bayar : $total",
       textConfirm: "Bayar",
       textCancel: "Batal",
